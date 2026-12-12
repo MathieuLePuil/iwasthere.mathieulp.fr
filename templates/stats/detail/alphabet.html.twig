@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+{% import 'components/_macros.html.twig' as m %}
+
+{% block title %}Alphabet des artistes — IWasThere{% endblock %}
+
+{% block body %}
+<div class="px-4 py-5">
+    <div class="flex items-center gap-3 mb-6">
+        {{ m.back_button(path('app_stats')) }}
+        <h1 class="text-xl font-semibold fg-1">Alphabet des artistes</h1>
+    </div>
+
+    <div class="card mb-5">
+        <p class="text-2xl font-black fg-accent">{{ data.filled }}/26 lettres</p>
+        <p class="text-sm mt-1 fg-3">Chaque artiste vu en concert ou en festival remplit la lettre de son nom.</p>
+    </div>
+
+    <div class="grid grid-cols-2 gap-3 items-start">
+        {% for letter, artists in data.letters %}
+            <section class="card min-w-0">
+                <h2 class="text-xl font-bold mb-1 {{ artists ? 'fg-accent' : 'fg-4' }}">{{ letter }}</h2>
+                {% if artists %}
+                    <ul class="space-y-1">
+                        {% for artist in artists %}
+                            <li class="text-sm break-words fg-1">{{ artist }}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="text-xs fg-4">À compléter</p>
+                {% endif %}
+            </section>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

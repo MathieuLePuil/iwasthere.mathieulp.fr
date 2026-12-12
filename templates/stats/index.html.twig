@@ -7,6 +7,18 @@
 
     <h1 class="text-2xl font-semibold mb-5 fg-1 tracking-title">Mes statistiques</h1>
 
+    <a href="{{ path('app_stats_detail', {topic: 'alphabet'}) }}" class="card block mb-5 no-underline">
+        <div class="flex items-center justify-between gap-3 mb-3">
+            <h2 class="font-medium fg-1">Alphabet des artistes</h2>
+            <p class="text-sm font-bold fg-accent text-right">{{ stats.artist_alphabet.filled }}/26 lettres</p>
+        </div>
+        <div class="grid grid-cols-13 gap-1" aria-hidden="true">
+            {% for letter, artists in stats.artist_alphabet.letters %}
+                <span class="py-1 text-center text-xs rounded {{ artists ? 'sf-3 fg-accent font-bold' : 'sf-2 fg-4' }}">{{ letter }}</span>
+            {% endfor %}
+        </div>
+    </a>
+
     {% if not stats.has_data %}
     <div class="flex flex-col items-center justify-center py-16 text-center">
         <div class="text-6xl mb-4">📊</div>
