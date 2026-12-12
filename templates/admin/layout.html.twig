@@ -7,6 +7,7 @@
     {# Même jeton que le layout principal : csrf.js le joint à chaque formulaire de l'admin #}
     <meta name="csrf-token" content="{{ csrf_token('app') }}">
     <link rel="stylesheet" href="{{ asset('styles/fonts.css') }}">
+    <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
     {% block stylesheets %}{% endblock %}
     {% block javascripts %}{{ importmap('app', {nonce: csp_nonce()}) }}{% endblock %}
 </head>
