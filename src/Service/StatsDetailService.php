@@ -7,6 +7,7 @@ namespace App\Service;
 use App\Entity\EventParticipation;
 use App\Entity\User;
 use App\Repository\EventParticipationRepository;
+use App\Stats\ArtistAlphabet;
 use App\Stats\FestivalEditions;
 use App\Stats\LuckyTeam;
 
@@ -15,7 +16,7 @@ class StatsDetailService
     public const TOPICS = [
         'evenements', 'lieux', 'notes', 'repartition', 'artistes', 'morceaux',
         'festivals', 'annees', 'mois', 'series', 'periode', 'compagnons',
-        'portebonheur',
+        'portebonheur', 'alphabet',
     ];
 
     public function __construct(private readonly EventParticipationRepository $repo)
@@ -29,7 +30,7 @@ class StatsDetailService
     public function compute(User $user, string $topic, array $params = []): ?array
     {
         $parts = $this->repo->findPastParticipations($user);
-        if ($parts === []) {
+        if ($parts === [] && $topic !== 'alphabet') {
             return null;
         }
 
@@ -39,6 +40,7 @@ class StatsDetailService
             'notes' => $this->ratings($parts),
             'repartition' => $this->breakdown($parts),
             'artistes' => $this->artists($parts),
+            'alphabet' => ArtistAlphabet::fromNames(array_column($this->artists($parts)['artists'], 'name')),
             'morceaux' => $this->songs($parts),
             'festivals' => $this->festivals($parts),
             'annees' => $this->years($parts, $params),

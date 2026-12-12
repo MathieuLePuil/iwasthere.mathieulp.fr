@@ -9,6 +9,7 @@ use App\Entity\EventParticipation;
 use App\Entity\User;
 use App\Event\EventCategory;
 use App\Event\EventType;
+use App\Stats\ArtistAlphabet;
 use App\Stats\FestivalEditions;
 use App\Stats\LuckyTeam;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
@@ -640,7 +641,7 @@ class EventParticipationRepository extends ServiceEntityRepository
 
         $total = count($pastParts);
         if ($total === 0) {
-            return ['total' => 0, 'has_data' => false];
+            return ['total' => 0, 'has_data' => false, 'artist_alphabet' => ArtistAlphabet::fromNames([])];
         }
 
         $concerts = 0;
@@ -897,6 +898,7 @@ class EventParticipationRepository extends ServiceEntityRepository
             'by_weekday' => $weekdays,
             'artists' => array_slice($artists, 0, 10, true),
             'artists_count' => count($artists),
+            'artist_alphabet' => ArtistAlphabet::fromNames(array_keys($artists)),
             'songs' => array_slice($songs, 0, 5),
             'songs_count' => count($songs),
             'top_artist' => $topArtist,
